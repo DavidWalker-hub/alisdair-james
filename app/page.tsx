@@ -1,21 +1,81 @@
+import React from "react";
+import { v2 as cloudinary } from "cloudinary";
+// import { Cloudinary } from "@cloudinary/url-gen";
+// import { fill } from "@cloudinary/url-gen/actions/resize";
 import Image from "next/image";
+import { CldImage, getCldImageUrl } from "next-cloudinary";
 
-export default function Home() {
+cloudinary.config({
+  cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+const Home: React.FC = async () => {
+  // const cld = new Cloudinary({
+  //   cloud: {
+  //     cloudName: "alisdair-james",
+  //   },
+  // });
+
+  const result = await cloudinary.api
+    .resources_by_asset_folder("alisdair_james/carousel")
+    .then((result) => console.log("result", result));
+  // ({
+  //   prefix: "alisdair_james/",
+  //   max_results: 100,
+  // });
+  console.log("result", result);
+
+  // Instantiate a CloudinaryImage object for the image with the public ID, 'docs/models'.
+  const backgroundImageUrl = getCldImageUrl({
+    src: "premium_photo-1674617221830-fc9058f8ea11_ymtwqn",
+    width: 960,
+    height: 600,
+    crop: "fill",
+  });
+  console.log("backgroundImageUrl", backgroundImageUrl);
+  // const myImage = cld.image("premium_photo-1674617221830-fc9058f8ea11_ymtwqn");
+  // console.log("myImage", myImage);
+  // Resize to 250 x 250 pixels using the 'fill' crop mode.
+  // myImage.resize(fill().width(250).height(250));
+
+  // Render the image in a React component.
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
+    <div className="font-sans ">
+      {/* <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20"> */}
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
+        {/* <Image
           className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
+          src="https://www.instagram.com/p/CmJFafGjyaX/?utm_source=ig_web_copy_link&igsh=anUzZzJwOTJrbnUz"
+          alt="background image"
           width={180}
-          height={38}
+          height={200}
           priority
-        />
+        /> */}
+        <div>
+          {" "}
+          {/* <CldImage
+            width={1200}
+            height={960}
+            src="premium_photo-1674617221830-fc9058f8ea11_ymtwqn"
+            alt="Background of Wood"
+          /> */}
+          <Image
+            priority={true}
+            src={backgroundImageUrl}
+            alt="Description"
+            fill
+          />
+          {/* <CloudinaryImageWrapper cldImg={myImage} /> */}
+        </div>
+
+        {/* 
         <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
           <li className="mb-2 tracking-[-.01em]">
             Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
+            <code className="bg-red/[.05] text-red-950 dark:bg-red-50/[.06] font-mono font-semibold px-1 py-0.5 rounded">
               app/page.tsx
             </code>
             .
@@ -49,9 +109,9 @@ export default function Home() {
           >
             Read our docs
           </a>
-        </div>
+        </div> */}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+      {/* <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
           href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
@@ -97,7 +157,9 @@ export default function Home() {
           />
           Go to nextjs.org →
         </a>
-      </footer>
+      </footer> */}
     </div>
   );
-}
+};
+
+export default Home;
